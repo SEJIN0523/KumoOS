@@ -1,0 +1,16 @@
+[Plymouth Theme]
+Name=KumoOS Aokumo Rin Edition
+Description=KumoOS boot logo and Plymouth spinner
+ModuleName=two-step
+
+[two-step]
+ImageDir=/usr/share/plymouth/themes/kumoos
+BackgroundStartColor=0x0B1120
+BackgroundEndColor=0x162032
+HorizontalAlignment=.5
+VerticalAlignment=.62
+WatermarkHorizontalAlignment=.5
+WatermarkVerticalAlignment=.42
+
+[boot-up]
+UseEndAnimation=false

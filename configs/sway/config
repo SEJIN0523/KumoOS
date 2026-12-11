@@ -1,0 +1,87 @@
+# KumoOS · Aokumo Rin Edition
+set $mod Mod4
+
+# Start new workspaces in split tiling with no gaps.
+workspace_layout default
+default_orientation auto
+gaps inner 0
+gaps outer 0
+default_border pixel 1
+default_floating_border pixel 1
+
+# Sway draws a tab strip when a tabbed container has multiple windows.
+hide_edge_borders --i3 none
+font sans-serif 9
+titlebar_border_thickness 1
+titlebar_padding 6 2
+
+output * bg #0B1120 solid_color
+
+# class                  border  background text    indicator child_border
+client.focused           #38BDF8 #162032    #F8FAFC #38BDF8   #38BDF8
+client.focused_inactive  #162032 #0B1120    #F8FAFC #162032   #162032
+client.unfocused         #162032 #0B1120    #F8FAFC #162032   #162032
+client.urgent            #F97316 #162032    #F8FAFC #F97316   #F97316
+
+bindsym $mod+Return exec foot
+bindsym $mod+Shift+q kill
+bindsym $mod+Shift+r reload
+bindsym $mod+f fullscreen toggle
+
+# Move focus with HJKL, or cycle through windows in the current container.
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Tab focus next
+bindsym $mod+Shift+Tab focus prev
+
+# Switch the current container between its last split layout and tabs.
+bindsym $mod+t layout toggle split tabbed
+bindsym $mod+b splith
+bindsym $mod+v splitv
+
+bindsym $mod+1 workspace number 1
+bindsym $mod+2 workspace number 2
+bindsym $mod+3 workspace number 3
+bindsym $mod+4 workspace number 4
+bindsym $mod+5 workspace number 5
+bindsym $mod+6 workspace number 6
+bindsym $mod+7 workspace number 7
+bindsym $mod+8 workspace number 8
+bindsym $mod+9 workspace number 9
+bindsym $mod+0 workspace number 10
+
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Control+Shift+3 move container to workspace number 3
+bindsym $mod+Control+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+bindsym $mod+Shift+0 move container to workspace number 10
+
+bar {
+    id kumoos
+    swaybar_command waybar
+    position top
+    height 24
+    mode dock
+}
+
+# ==============================================================================
+# KumoOS Added Keybindings (Windows Alt+F4 & Screenshot Pipeline)
+# ==============================================================================
+# 창 즉시 종료: Windows 스타일(Alt+F4) 및 macOS 스타일(Cmd+Q) 동시 지원
+bindsym Mod1+F4 kill
+bindsym $mod+q kill
+
+# 초경량 Wayland 네이티브 스크린샷 (grim + slurp + wl-copy)
+# 영역 지정 캡처 (Cmd+Shift+4 및 Ctrl+Shift+S) -> 파일 저장 + 클립보드 복사
+bindsym $mod+Shift+4 exec mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp -d -c '#38BDF8ff' -b '#0B112088')" - | tee ~/Pictures/Screenshots/kumo_$(date +%Y%m%d_%H%M%S).png | wl-copy
+bindsym Control+Shift+s exec mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp -d -c '#38BDF8ff' -b '#0B112088')" - | tee ~/Pictures/Screenshots/kumo_$(date +%Y%m%d_%H%M%S).png | wl-copy
+
+# 전체 화면 캡처 (Cmd+Shift+3) -> 파일 저장 + 클립보드 복사
+bindsym $mod+Shift+3 exec mkdir -p ~/Pictures/Screenshots && grim - | tee ~/Pictures/Screenshots/kumo_full_$(date +%Y%m%d_%H%M%S).png | wl-copy

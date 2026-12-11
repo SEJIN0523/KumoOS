@@ -1,0 +1,36 @@
+name: Build KumoOS Bootable ISO (A1502)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout KumoOS Repository
+        uses: actions/checkout@v4
+
+      - name: Build KumoOS Hybrid UEFI ISO
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          docker run --rm --privileged --platform linux/amd64 \
+            --volume "$GITHUB_WORKSPACE:/src:ro" \
+            --volume "$GITHUB_WORKSPACE/dist:/output" \
+            --env KUMOOS_DIST_DIR=/output \
+            debian:trixie-slim bash /src/iso-builder/build_kumoos_iso.sh
+
+      - name: Upload KumoOS ISO Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KumoOS-v1.0-A1502-amd64-ISO
+          path: |
+            dist/KumoOS-v1.0-A1502-amd64.iso
+            dist/KumoOS-v1.0-A1502-amd64.iso.sha256
+          if-no-files-found: error
+          retention-days: 14

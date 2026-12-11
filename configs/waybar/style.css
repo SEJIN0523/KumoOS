@@ -1,0 +1,81 @@
+@define-color base #0B1120;
+@define-color surface #162032;
+@define-color accent #38BDF8;
+@define-color snow #F8FAFC;
+@define-color warning #F97316;
+
+* {
+    font-family: "DejaVu Sans", "Noto Sans CJK KR", "Noto Color Emoji", sans-serif;
+    font-size: 11px;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: @surface;
+    color: @snow;
+}
+
+#image.kumoos {
+    margin: 0 7px;
+}
+
+#image.kumoos.empty {
+    margin: 0;
+}
+
+#workspaces button {
+    padding: 0 7px;
+    min-width: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    text-shadow: none;
+    color: @snow;
+}
+
+#workspaces button:hover {
+    background-color: @base;
+}
+
+#workspaces button.focused,
+#window {
+    background-color: @base;
+    box-shadow: inset 0 -1px @accent;
+}
+
+#workspaces button.focused {
+    color: @accent;
+}
+
+#workspaces button.urgent {
+    background-color: @base;
+    color: @warning;
+    box-shadow: inset 0 -1px @warning;
+}
+
+#window {
+    padding: 0 10px;
+}
+
+window#waybar.empty #window {
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+#temperature,
+#network,
+#battery,
+#clock {
+    padding: 0 7px;
+}
+
+#temperature {
+    color: @accent;
+}
+
+#temperature.critical {
+    color: @warning;
+    font-weight: bold;
+}

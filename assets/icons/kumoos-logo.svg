@@ -1,0 +1,15 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background (Optional transparent for UI, dark navy base for app icon) -->
+  <rect width="512" height="512" rx="112" fill="#0B1120"/>
+  
+  <!-- Minimalist Pure Snow White Cloud Outline (Option 1: The Flat Crest) -->
+  <path d="M156 356H356C397.974 356 432 321.974 432 280C432 240.305 401.564 207.721 362.742 204.316C350.097 148.067 299.839 106 239.5 106C169.636 106 113 162.636 113 232.5C113 236.982 113.233 241.41 113.688 245.771C83.175 254.996 61 283.332 61 316.8C61 338.45 78.55 356 100.2 356H156Z" 
+        stroke="#F8FAFC" 
+        stroke-width="24" 
+        stroke-linecap="round" 
+        stroke-linejoin="round"/>
+        
+  <!-- Aokumo Sky 4-Point Snow Star Accent (Top Right) -->
+  <path d="M404 92L414.5 125.5L448 136L414.5 146.5L404 180L393.5 146.5L360 136L393.5 125.5L404 92Z" 
+        fill="#38BDF8"/>
+</svg>
