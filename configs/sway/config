@@ -85,3 +85,22 @@ bindsym Control+Shift+s exec mkdir -p ~/Pictures/Screenshots && grim -g "$(slurp
 
 # 전체 화면 캡처 (Cmd+Shift+3) -> 파일 저장 + 클립보드 복사
 bindsym $mod+Shift+3 exec mkdir -p ~/Pictures/Screenshots && grim - | tee ~/Pictures/Screenshots/kumo_full_$(date +%Y%m%d_%H%M%S).png | wl-copy
+
+# A1502 internal Retina panel and trackpad.
+output eDP-1 scale 1.75
+
+input type:touchpad {
+    tap enabled
+    natural_scroll enabled
+    dwt enabled
+    accel_profile adaptive
+    pointer_accel 0.25
+}
+
+bindsym XF86MonBrightnessUp exec brightnessctl --class=backlight set +5%
+bindsym XF86MonBrightnessDown exec brightnessctl --class=backlight set 5%-
+bindsym XF86KbdBrightnessUp exec brightnessctl -d smc::kbd_backlight set +10%
+bindsym XF86KbdBrightnessDown exec brightnessctl -d smc::kbd_backlight set 10%-
+bindsym XF86AudioRaiseVolume exec wpctl set-volume --limit 1.0 @DEFAULT_AUDIO_SINK@ 5%+
+bindsym XF86AudioLowerVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle

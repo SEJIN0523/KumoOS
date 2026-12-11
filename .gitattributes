@@ -1,0 +1,2 @@
+*.sh text eol=lf
+configs/sway/config text eol=lf

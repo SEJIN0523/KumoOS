@@ -17,7 +17,11 @@ sudo bash iso-builder/build_kumoos_iso.sh
 
 1. Rufus 또는 balenaEtcher로 ISO를 USB에 기록합니다. 기록 대상 USB의 기존 데이터가 지워집니다.
 2. USB를 연결한 뒤 Mac을 켜면서 `Option(Alt)` 키를 길게 누르고 **EFI Boot**를 선택합니다.
-3. 먼저 Live 메뉴로 부팅해 화면, 키보드, Wi-Fi, 사운드, 온도와 팬 센서를 확인합니다. 설치하려면 재부팅 후 Debian 설치기 항목을 선택합니다. 전체 디스크 암호화를 사용하려면 파티션 단계에서 암호화된 LVM을 선택합니다.
+3. Live 메뉴로 부팅해 화면, 키보드, Wi-Fi, 사운드, 온도와 팬 센서를 확인합니다. 기존 내장 SSD 데이터를 백업한 후 앱 메뉴에서 **Install KumoOS**를 엽니다. 터미널에서도 `sudo /usr/share/kumoos/scripts/install_to_disk.sh`를 실행할 수 있습니다.
+4. 대상 SSD의 용량과 일련번호를 확인합니다. 설치기가 제시한 `ERASE /dev/…` 문구를 정확히 입력하면 해당 SSD의 모든 파티션이 지워집니다. 디스크 암호와 설치된 관리자 계정의 로그인 암호를 설정합니다.
+5. 설치가 끝나면 시스템을 종료하고 USB를 제거합니다. 다시 켜면서 `Option(Alt)` 키를 누르고 내장 SSD의 **EFI Boot**를 선택한 뒤 디스크 암호를 입력합니다.
+
+설치기는 512MiB EFI, 2GiB `/boot`, 나머지 공간의 LUKS2 Argon2id 루트로 디스크를 구성합니다. EFI와 `/boot`는 부팅을 위해 암호화하지 않습니다. 시스템과 사용자 데이터는 암호화된 루트에 저장됩니다.
 
 ## 데스크톱 사용
 
@@ -25,5 +29,6 @@ sudo bash iso-builder/build_kumoos_iso.sh
 - KumoFiler는 HJKL·방향키 탐색, Space 미리보기, Enter·더블클릭으로 폴더나 파일 열기를 지원합니다.
 - KumoTray는 Intel CPU 온도와 Apple SMC 팬 회전수를 읽고 밝기, 볼륨, Wi-Fi, Bluetooth를 제어합니다. 터보 부스트 변경에는 관리자 인증이 필요하고, 전원 상태가 바뀌면 TLP 정책이 다시 적용될 수 있습니다. 배터리 충전 제한은 Linux에서 비활성화됩니다.
 - 앱 메뉴에서 **Kumo Firefox**를 열면 AV1 차단과 슬림 UI 설정이 적용된 전용 Firefox ESR 프로필이 시작됩니다.
+- 내장 Retina 화면은 1.75배율을 사용합니다. 밝기·키보드 백라이트·볼륨은 기능키로 조절할 수 있습니다. 덮개를 닫으면 logind가 절전을 요청하고 화면이 먼저 잠깁니다. 커널이 지원하는 경우 `deep` 절전을 우선합니다.
 
 ISO에는 TLP·mbpfan 설정과 UFW, DNS-over-TLS, MAC 랜덤화, 잠금 중 신규 USB 차단 설정이 들어갑니다. 언더볼팅 스크립트는 `/usr/share/kumoos/scripts/`에 포함되며, 실제 A1502에서 값과 동작을 확인한 뒤 개별 적용합니다.

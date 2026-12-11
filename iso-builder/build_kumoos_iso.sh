@@ -94,7 +94,13 @@ live-boot
 live-boot-initramfs-tools
 live-config
 live-config-systemd
+cryptsetup
 cryptsetup-initramfs
+dosfstools
+e2fsprogs
+parted
+rsync
+grub-efi-amd64
 sudo
 dbus-user-session
 libpam-systemd
@@ -201,6 +207,8 @@ cat > "$overlay/etc/NetworkManager/conf.d/kumo-resolved.conf" <<'DNS'
 dns=systemd-resolved
 DNS
 
+bash "$repo_root/scripts/05_a1502_sleep_and_hardware.sh" --root "$overlay"
+
 copy_payload 04_firefox_aokumo_tune.sh "cat << 'EOF' > \"\$PROFILE_DIR/user.js\"" "$share/firefox/user.js"
 copy_payload 04_firefox_aokumo_tune.sh "cat << 'EOF' > \"\$PROFILE_DIR/chrome/userChrome.css\"" \
     "$share/firefox/chrome/userChrome.css"
@@ -228,6 +236,15 @@ Exec=kumo-firefox %U
 Icon=firefox-esr
 Categories=Network;WebBrowser;
 MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;
+DESKTOP
+
+cat > "$applications/kumoos-install.desktop" <<'DESKTOP'
+[Desktop Entry]
+Type=Application
+Name=Install KumoOS
+Exec=foot --hold sudo /usr/share/kumoos/scripts/install_to_disk.sh
+Icon=drive-harddisk
+Categories=System;
 DESKTOP
 
 for app in kumofiler kumotray; do
